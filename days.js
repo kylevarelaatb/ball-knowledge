@@ -31,5 +31,9 @@ window.BK_DAYS = {
 '2027-01-03':['hostcities','rooneymgr','lampard','plwin','higuain','ballon','ucl'],
 '2027-01-04':['keane','mourinho','zlatan','wcwin','plboot','wchosts','club100'],
 '2027-01-05':['wwc','ranieri','plmgr','laliga','heskey','henry','mlscup'],
-'2027-01-06':['copa','redknapp','falcao','cavani','facup','afcon','cwc']
+'2027-01-06':['copa','redknapp','falcao','cavani','facup','afcon','cwc'],
+'2027-01-07':['libertadores','capello','crouch','wsl','opencup','uswcgoals','wcqf26'],
+'2027-01-08':['goldenboy','usmntcoach','cupwinners','crespo','pfayoung','robson','owen'],
+'2027-01-09':['wcgoldenball','ozil','expansion','lcup90s','goldcup','portugal','defoe'],
+'2027-01-10':['debut','facup80','etoo','wballon','goldenglove','pokal','nationsff']
 };
