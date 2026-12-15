@@ -26,7 +26,7 @@ If `days.js` runs out, the page picks a repeatable mix from the bank for that da
    - Add common aliases: surnames, nicknames, abbreviations (lowercase, no accents).
    - If a word could mean two answers (e.g. "Ronaldo"), list it under both so the game asks the player to be more specific.
    - Check facts that could have changed recently (latest winners, current clubs) with a web search, and put the cut-off in the hint ("1930 to 2026").
-2. Run `node tools/schedule.js <date ~4 weeks ahead>`. New prompts are scheduled first, and past days are never changed.
+2. Run `node tools/schedule.js <date ~4 weeks ahead> --rebuild-from <today + 2 days>`. This replans all future days with the whole bank: never-used prompts come first and repeats are pushed as far apart as possible. Today and past days are never changed.
 3. Run `node tools/check.js`. Fix anything it reports.
 4. Commit and push to `main`.
 

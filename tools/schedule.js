@@ -1,5 +1,8 @@
 // Extend the daily schedule in days.js up to a given date.
 //   node tools/schedule.js 2027-01-06
+// Rebuild future days too, so newly added prompts are used straight away:
+//   node tools/schedule.js 2027-01-06 --rebuild-from 2026-12-17
+// (--rebuild-from must be later than today; today and past days are never changed.)
 // Rules for each new day: 7 prompts; prompts never used come first, then the ones
 // unused for longest; nothing repeats within 7 days if it can be avoided; at most
 // 2 "a player's clubs" (C) and 1 "a manager's teams" (M) prompt; at least one
@@ -15,6 +18,20 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(until || '')) {
 
 const { bank, days } = load();
 const ids = Object.keys(bank);
+
+const rbIdx = process.argv.indexOf('--rebuild-from');
+if (rbIdx > -1) {
+  const from = process.argv[rbIdx + 1] || '';
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || from <= today) {
+    console.error(`--rebuild-from needs a date after today (${today}); today and past days can't change.`);
+    process.exit(1);
+  }
+  let dropped = 0;
+  for (const k of Object.keys(days)) if (k >= from) { delete days[k]; dropped++; }
+  console.log(`Rebuilding ${dropped} planned day(s) from ${from}.`);
+}
 
 function addDays(k, n) {
   const [y, m, d] = k.split('-').map(Number);
