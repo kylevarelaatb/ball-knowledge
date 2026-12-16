@@ -102,7 +102,7 @@ pre.share{background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:1
 <section class="ladder">
   <h2>How deep did you go?</h2>
   <ol id="ladder"></ol>
-  <p class="foot">Wrong answers cost you 3 seconds. Surnames, nicknames and small typos are fine. <span id="mode"></span></p>
+  <p class="foot">Wrong guesses are free, so keep trying until the clock runs out. Surnames, nicknames and small typos are fine. <span id="mode"></span></p>
 </section>
 
 </div>
@@ -193,7 +193,7 @@ const STORE='bk-results-v2';
 const load=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){return{}}};
 const save=(k,r)=>{try{const all=load();all[k]=r;localStorage.setItem(STORE,JSON.stringify(all))}catch(e){}};
 
-const DUR=25000,PEN=3000;
+const DUR=25000;
 let setKey=latest,QS=[],qi=0,res=[],deadline=0,raf=0,practice=false,phase='start';
 const dots=()=>`<div class="dots">${QS.map((_,i)=>`<i class="${i<qi?'done':i===qi?'on':''}"></i>`).join('')}</div>`;
 const chip=t=>`<span class="chip t${t}">${TIERS[t].n}</span>`;
@@ -249,7 +249,7 @@ function submit(v){
   if(m.s==='ok'){finish(m.i);return}
   msg.className='msg bad';
   if(m.s==='amb')msg.textContent=`"${v}" could be more than one answer. Be more specific.`;
-  else{msg.textContent=`"${v}" isn't on the list. Minus 3 seconds.`;deadline-=PEN;inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake')}
+  else{msg.textContent=`"${v}" isn't on the list. Try again.`;inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake')}
   inp.select();
 }
 function finish(i){
